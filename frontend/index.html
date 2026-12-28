@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#211812"><meta name="description" content="TAVORA AI — your intelligent business operations workspace">
+  <title>TAVORA AI — Command Center</title><link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">T</span><span><b>TAVORA</b><small>INTELLIGENCE</small></span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="overview"><span>◫</span><span data-i18n="overview">Overview</span></button>
+      <button class="nav-item" data-view="agents"><span>✧</span><span data-i18n="agents">AI Agents</span><em>8</em></button>
+      <button class="nav-item" data-view="tasks"><span>▤</span><span data-i18n="tasks">Tasks</span></button>
+      <button class="nav-item" data-view="approvals"><span>◇</span><span data-i18n="approvals">Approvals</span><em class="warning-count" id="approval-count">2</em></button>
+      <button class="nav-item" data-view="insights"><span>⌁</span><span data-i18n="insights">Insights</span></button>
+    </nav>
+    <div class="workspace-label tools-label">MANAGEMENT</div>
+    <nav class="nav">
+      <button class="nav-item" data-view="activity"><span>◷</span><span data-i18n="activity">Activity log</span></button>
+      <button class="nav-item" data-view="settings"><span>⚙</span><span data-i18n="settings">Settings</span></button>
+    </nav>
+    <div class="sidebar-bottom"><div class="status-dot"></div><div><b data-i18n="systemReady">System ready</b><small id="connection-state">Demo environment</small></div><span class="pulse"></span></div>
+    <div class="profile"><div class="avatar">T</div><div><b>TAVORA Admin</b><small>Workspace owner</small></div><span class="profile-more">···</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="mobile-menu" id="mobile-menu">☰</button><div class="breadcrumb">TAVORA <span>/</span> <b id="page-name">Overview</b></div><div class="top-actions"><span class="live-pill"><i></i><span data-i18n="liveWorkspace">LIVE WORKSPACE</span></span><button class="icon-btn" title="Notifications">♧<i></i></button><button class="lang-btn" id="lang-toggle">العربية</button></div></header>
+    <section class="content" id="view-root">
+      <div class="welcome-row"><div><div class="eyebrow"><span class="spark">✦</span> <span data-i18n="commandCenter">INTELLIGENT OPERATIONS</span></div><h1 data-i18n="welcome">Good evening. <span>Let's make it happen.</span></h1><p data-i18n="welcomeSub">Your business, coordinated by intelligence.</p></div><button class="primary-btn" id="new-task-btn"><span>＋</span> <span data-i18n="newTask">New task</span></button></div>
+      <div class="hero-card"><div class="hero-glow"></div><div class="hero-copy"><div class="hero-tag"><span>✦</span> TAVORA CEO AGENT</div><h2 data-i18n="heroTitle">One command.<br><i>Every team aligned.</i></h2><p data-i18n="heroSub">Your AI operations lead is ready to turn ideas into coordinated action.</p><button class="hero-btn" id="ask-ceo">Talk to CEO Agent <span>↗</span></button></div><div class="orbit"><div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div><div class="orbit-core">T<span>✦</span></div><div class="orbit-node node-a">M</div><div class="orbit-node node-b">S</div><div class="orbit-node node-c">C</div><div class="orbit-node node-d">A</div></div><div class="hero-foot"><span><i></i> CEO AGENT STANDING BY</span><span>ORCHESTRATION ENGINE <b>DEMO</b></span></div></div>
+      <div class="section-heading"><div><h3 data-i18n="pulseTitle">Workspace pulse</h3><p data-i18n="pulseSub">A clear view of what's moving right now.</p></div><span class="date-label" id="today-label"></span></div>
+      <div class="stats-grid"><article class="stat-card"><div class="stat-top"><span data-i18n="activeAgents">Active agents</span><span class="stat-icon violet">✧</span></div><div class="stat-number">08<span class="stat-unit">/ 08</span></div><div class="stat-foot"><span class="positive">● All available</span><span data-i18n="registered">Registered</span></div></article><article class="stat-card"><div class="stat-top"><span data-i18n="tasksInProgress">Tasks in progress</span><span class="stat-icon amber">↗</span></div><div class="stat-number" id="stat-running">03</div><div class="stat-foot"><span class="positive">+2</span><span data-i18n="thisWeek">this week</span></div></article><article class="stat-card"><div class="stat-top"><span data-i18n="awaitingApproval">Awaiting approval</span><span class="stat-icon rose">◇</span></div><div class="stat-number" id="stat-approvals">02</div><div class="stat-foot"><span class="needs-review">● Needs your review</span><span data-i18n="beforeAction">Before action</span></div></article><article class="stat-card"><div class="stat-top"><span data-i18n="completed">Completed</span><span class="stat-icon green">✓</span></div><div class="stat-number" id="stat-completed">24</div><div class="stat-foot"><span class="positive">↑ 18%</span><span data-i18n="vsLastWeek">vs last week</span></div></article></div>
+      <div class="dashboard-grid"><section class="panel tasks-panel"><div class="panel-heading"><div><h3 data-i18n="recentTasks">Recent tasks</h3><p data-i18n="taskSub">Track work across your AI team.</p></div><button class="text-btn" data-goto="tasks" data-i18n="viewAll">View all ↗</button></div><div id="recent-task-list" class="task-list"></div></section><section class="panel agents-panel"><div class="panel-heading"><div><h3 data-i18n="yourTeam">Your AI team</h3><p data-i18n="teamSub">Specialists ready to collaborate.</p></div><button class="text-btn" data-goto="agents" data-i18n="meetTeam">Meet team ↗</button></div><div id="mini-agent-list" class="mini-agent-list"></div></section></div>
+      <section class="panel activity-panel"><div class="panel-heading"><div><h3 data-i18n="latestActivity">Latest activity</h3><p data-i18n="activitySub">A live timeline of workspace events.</p></div><button class="text-btn" data-goto="activity" data-i18n="fullLog">Full log ↗</button></div><div id="activity-list" class="activity-list"></div></section>
+      <footer>© 2026 TAVORA AI <span>BUILT FOR BETTER OPERATIONS <b>✦</b></span></footer>
+    </section>
+  </main>
+</div>
+<div class="modal-backdrop" id="modal"><div class="modal"><button class="modal-close" id="modal-close">×</button><div class="eyebrow">✦ TAVORA ORCHESTRATOR</div><h2 id="modal-title">Create a new task</h2><p id="modal-desc">Describe the outcome you want. The CEO Agent will suggest the right team.</p><form id="task-form"><label for="task-input">Task brief</label><textarea id="task-input" required minlength="4" placeholder="e.g. Build a 7-day social media launch plan for our new wax melts..."></textarea><label for="task-agent">Assign to</label><select id="task-agent"><option value="ceo">CEO Agent — choose the team</option><option value="marketing">Marketing Agent</option><option value="social">Social Media Agent</option><option value="creative">Creative Agent</option><option value="sales">Sales Agent</option><option value="support">Customer Support Agent</option><option value="research">Research Agent</option><option value="analytics">Analytics Agent</option><option value="website">Website Agent</option></select><div class="modal-note">Sensitive actions will always require your approval.</div><button class="primary-btn full" type="submit">Create task <span>↗</span></button></form></div></div>
+<div class="toast" id="toast"></div><script src="app.js"></script>
+</body></html>
