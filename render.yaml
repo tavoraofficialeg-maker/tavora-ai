@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: tavora-ai-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: CORS_ORIGINS
+        value: https://tavoraofficialeg-maker.github.io
+      - key: DATABASE_PATH
+        value: /var/data/tavora.db
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
